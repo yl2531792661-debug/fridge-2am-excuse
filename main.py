@@ -13,11 +13,12 @@ ENTRY = "I did not eat the snacks. I witnessed you at 11, 12, and 1."
 
 
 def main() -> None:
+    # Gate first: never write an entry that breaks the word limit.
+    assert len(ENTRY.split()) < 15
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
         fh.write(ENTRY)
-    assert len(ENTRY.split()) < 15
     print(f"entry written ({len(ENTRY)} chars, {len(ENTRY.split())} words)")
 
 
